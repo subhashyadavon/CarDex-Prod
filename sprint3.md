@@ -5,7 +5,7 @@
 ## 1. Load Testing  
 ### Load Testing Environment
 Our load testing environment used Apache JMeter. With JMeter we were able to simulate concurrent users, with support for accessing our authorization headers to make api calls. JMeter also allowed us to run multi-step scenarios to simulate real-user flow.  
-We defined a Thread Group to define a virtual number of users, the provided [.jmx](/CarDex/docs/load-testing-results/CarDex%20Load%20Test.jmx). is set to 100 users by default. A summary report and aggregrate is provided at the end of load testing to view throughput, error % and other useful metrics.  
+We defined a Thread Group to define a virtual number of users, the provided [.jmx](docs/load-testing-results/CarDex%20Load%20Test.jmx). is set to 100 users by default. A summary report and aggregrate is provided at the end of load testing to view throughput, error % and other useful metrics.  
 ### Load Testing Cases  
 We made test cases around realistic usage of CarDex from a user's perspective.
 Some example test cases:
@@ -19,12 +19,12 @@ Some example test cases:
 - Trade & Trade history retrieval (Ready-heavy, lots of completed and open trades)
   - GET /trades is called
   - GET /trades/history is called
-For further examples, check out the included [.jmx](/CarDex/docs/load-testing-results/CarDex%20Load%20Test.jmx) file.
+For further examples, check out the included [.jmx](docs/load-testing-results/CarDex%20Load%20Test.jmx) file.
 ### Test Report
 #### Summary Report
-![Load Testing Summary Report](/CarDex/docs/load-testing-results/Load-Testing-Summary.png)
+![Load Testing Summary Report](docs/load-testing-results/Load-Testing-Summary.png)
 #### Aggregate Report
-![Load Testing Aggregate Report](/CarDex/docs/load-testing-results/Load-Testing-Aggregate.png)
+![Load Testing Aggregate Report](docs/load-testing-results/Load-Testing-Aggregate.png)
 ### Interesting Bottleneck
 An interesting (but not unsurprising bottleneck) is fetching a user's cards. It's obvious now, but in hindsight we might not have considered how rapidly a user's collection of cards might grow. As a user collects more cards the api call to fetch their cards grows as well. If this app were to gain popularity, this could be a major problem for scalability.
 ### Were non-functional requirements met?
